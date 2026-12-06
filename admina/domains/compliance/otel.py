@@ -56,7 +56,10 @@ class OTELGovernanceExporter:
     If OTEL SDK is not installed, all methods are no-ops.
 
     Args:
-        endpoint: OTLP gRPC endpoint (e.g., "http://localhost:4317").
+        endpoint: OTLP gRPC endpoint (e.g., "http://localhost:4317"): http://
+            in clear text, https:// over TLS. Without a scheme, or empty, the
+            OpenTelemetry SDK settings apply (``OTEL_EXPORTER_OTLP_ENDPOINT``,
+            ``OTEL_EXPORTER_OTLP_INSECURE``, ``OTEL_EXPORTER_OTLP_CERTIFICATE``).
         service_name: Service name for the tracer.
         enabled: False builds no exporter: every method is a no-op.
     """
@@ -73,7 +76,10 @@ class OTELGovernanceExporter:
         if self._enabled:
             try:
                 provider = TracerProvider()
-                exporter = OTLPSpanExporter(endpoint=endpoint, insecure=True)
+                # The transport follows the endpoint: http:// in clear text,
+                # https:// over TLS; without a scheme, the OpenTelemetry SDK
+                # decides (OTEL_EXPORTER_OTLP_INSECURE, else TLS).
+                exporter = OTLPSpanExporter(endpoint=endpoint)
                 provider.add_span_processor(BatchSpanProcessor(exporter))
                 trace.set_tracer_provider(provider)
                 self._tracer = trace.get_tracer(service_name)
