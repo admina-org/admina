@@ -13,6 +13,16 @@ stability commitment. See [ROADMAP.md](ROADMAP.md) for planned milestones.
 
 ## [Unreleased]
 
+### Changed
+
+- The OpenTelemetry exporter no longer forces clear text. An endpoint
+  without a scheme (`OTEL_ENDPOINT=collector:4317`, or one left to the SDK
+  with an empty `OTEL_ENDPOINT`) was reached in clear text whatever
+  `OTEL_EXPORTER_OTLP_INSECURE` said; it now follows the SDK: TLS, unless
+  `OTEL_EXPORTER_OTLP_INSECURE=true`. `http://` endpoints (the default and
+  the Docker Compose stack) stay in clear text, and `https://` ones already
+  used TLS.
+
 ## [0.15.4] — 2026-11-02
 
 Patch release: the proxy image runs Python 3.14.10, the default image of
