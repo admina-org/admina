@@ -1184,7 +1184,11 @@ leaves the endpoint to the OpenTelemetry SDK: `OTEL_EXPORTER_OTLP_ENDPOINT`,
 else `http://localhost:4317`) a span per `governance.decision` event, with
 `admina.domain`, `admina.action`, `admina.risk_level`, `admina.latency_us`,
 `admina.session_id` and `admina.meta.<key>` for each key of the event's
-metadata, and the span of each gateway chat completion.
+metadata, and the span of each gateway chat completion. An `http://`
+endpoint is reached in clear text and an `https://` one over TLS. For an
+endpoint without a scheme, or one left to the SDK, the SDK settings apply:
+`OTEL_EXPORTER_OTLP_INSECURE=true` for clear text, else TLS, with
+`OTEL_EXPORTER_OTLP_CERTIFICATE` for a private CA.
 `OTEL_ENABLED=false` builds no exporter: nothing is exported and no
 connection is made for telemetry.
 
